@@ -10,9 +10,22 @@ HostelHub is a hospitality and newcomer companion for hostels, hotels and studen
 
 ## Explore the project
 
+- [Open the interactive browser demo](https://hitenrajguru13-ai.github.io/hiten-rajguru-portfolio--1-/hostelhub-demo/) — choose Guest or Administrator, navigate the real React interface and make temporary changes to fictional property records. No account or backend is needed; all demo data resets on refresh.
+
 - [UX design case study (62 pages)](docs/HostelHub-UX-Case-Study.pdf) — design decisions, personas, journeys, reference screens, implementation and verified technical checks. Personas and proposed research are illustrative; no participant outcomes are claimed.
 - [Mobile guest overview](docs/screenshots/guest-mobile.png), [accessibility guide](docs/screenshots/accessibility-mobile.png) and [administrator welcome card](docs/screenshots/admin-welcome-card.png) — actual local preview captures using fictional data.
 - [Design notes](DESIGN.md) and [development pilot guide](V2-PILOT-README.md).
+
+## Build the static browser demo
+
+The public browser edition uses the same React UI and local preview validation logic, adapted to a per-page in-memory API. Real authentication, database, external AI, live feeds, service-worker installation and actual calls/email are disabled. Never enter real guest information. Build it separately without changing the production frontend:
+
+```bash
+npm --prefix frontend ci
+node scripts/build-browser-demo.mjs
+```
+
+Serve the generated `browser-demo-dist/` directory from any static web server. The portfolio hosts it under `hostelhub-demo/`. The back-to-case-study link is relative to that location.
 
 ## Try the safe local preview
 

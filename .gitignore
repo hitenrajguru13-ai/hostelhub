@@ -5,3 +5,6 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+.browser-demo-*/
+browser-demo-dist/

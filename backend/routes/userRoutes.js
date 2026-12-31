@@ -10,10 +10,11 @@
 
 const express = require('express');
 const router = express.Router();
-const { getAllUsers, updateUser, deleteUser } = require('../controllers/userController');
+const { getAllUsers, createUser, updateUser, deleteUser } = require('../controllers/userController');
 const { verifyToken, authorizeRoles } = require('../middleware/auth');
 
 router.get('/', verifyToken, authorizeRoles('admin'), getAllUsers);
+router.post('/', verifyToken, authorizeRoles('admin'), createUser);
 router.put('/:id', verifyToken, authorizeRoles('admin'), updateUser);
 router.delete('/:id', verifyToken, authorizeRoles('admin'), deleteUser);
 

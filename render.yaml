@@ -1,0 +1,40 @@
+# Candidate single-property deployment. Requires owner-owned Render and Atlas accounts.
+# Do not apply the blueprint until persistence, access control and security QA are complete.
+services:
+  - type: web
+    name: hostelhub
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix backend ci --omit=dev && npm --prefix frontend ci --include=dev && npm --prefix frontend run build
+    startCommand: node backend/server.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: NODE_VERSION
+        value: "22.12.0"
+      - key: NODE_ENV
+        value: production
+      - key: HOSTEL_BIND_HOST
+        value: 0.0.0.0
+      - key: ENABLE_DEMO_SEED
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: HOSTEL_REGION
+        value: CA
+      - key: HOSTEL_TYPE
+        value: hotel
+      - key: HOSTEL_DISTRICT
+        value: Toronto
+      - key: HOSTEL_TIME_ZONE
+        value: America/Toronto
+      - key: HOSTEL_NAME
+        value: HostelHub
+      - key: CONCIERGE_AI_ENABLED
+        value: "false"

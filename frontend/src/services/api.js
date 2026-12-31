@@ -49,6 +49,7 @@ export const apiService = {
   getProfile: () => apiFetch('/auth/me'),
 
   // Users (Admin)
+  createUser: (userData) => apiFetch('/users', {method:'POST',body:JSON.stringify(userData)}),
   getUsers: (role) => apiFetch(`/users${role ? `?role=${role}` : ''}`),
   updateUser: (id, data) => apiFetch(`/users/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteUser: (id) => apiFetch(`/users/${id}`, { method: 'DELETE' }),

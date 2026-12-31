@@ -32,7 +32,7 @@ const login = async (req, res) => {
       return res.status(400).json({ message: 'Email/Username and Password are required' });
     }
 
-    if(typeof email!=='string'||typeof password!=='string') return res.status(400).json({message:'Invalid credentials.'});
+    if(typeof email!=='string'||typeof password!=='string'||email.length>254||Buffer.byteLength(password)>128) return res.status(400).json({message:'Invalid credentials.'});
     const cleanEmail = email.trim().toLowerCase();
     const user = await User.findOne({ email: cleanEmail }).select('+password');
 
@@ -67,7 +67,7 @@ const login = async (req, res) => {
     });
   } catch (error) {
     console.error('[Auth Controller] Login error:', error);
-    return res.status(500).json({ message: 'Server error during login', error: error.message });
+    return res.status(500).json({ message: 'Server error during login' });
   }
 };
 

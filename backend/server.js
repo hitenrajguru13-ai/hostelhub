@@ -20,8 +20,18 @@ const fs = require('node:fs');
 
 // Load environment variables
 dotenv.config();
+// Managed hosting supplies its own HTTPS origin; explicit configuration wins.
+if(!process.env.FRONTEND_ORIGIN&&process.env.RENDER_EXTERNAL_URL)process.env.FRONTEND_ORIGIN=process.env.RENDER_EXTERNAL_URL;
+const {validateProduction,bootstrapOwner}=require('./utils/productionLaunch');
+validateProduction();
 
 const app = express();
+app.disable('x-powered-by');
+if(process.env.NODE_ENV==='production'){
+  // Render terminates HTTPS at its reverse proxy. Only trust the immediately adjacent proxy.
+  if(process.env.RENDER==='true')app.set('trust proxy',1);
+  app.use((req,res,next)=>{res.set('X-Content-Type-Options','nosniff');res.set('Referrer-Policy','strict-origin-when-cross-origin');res.set('X-Frame-Options','DENY');next();});
+}
 
 // Seeded demonstration accounts are public fixture credentials. Bind to the
 // local host unless the dedicated loopback-published Docker Compose setup opts in.
@@ -88,6 +98,7 @@ app.get('/api/settings', verifyToken, (req,res)=>{
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
+  if(require('mongoose').connection.readyState!==1)return res.status(503).json({status:'unavailable'});
   res.status(200).json({
     status: 'online',
     service: 'HostelHub hospitality operations API',
@@ -113,6 +124,7 @@ const startServer = async () => {
     return;
   }
   await verifyInstallationRegion(getRegion());
+  if(process.env.NODE_ENV==='production'){const result=await bootstrapOwner(require('./models/User'));if(result.status==='created')console.log('[Server] Initial owner account created. Remove bootstrap secrets from the hosting environment.');}
   await require('./models/HospitalityRoom').init();
   await require('./models/ConciergeContact').init();
   await require('./models/ArrivalCardConfig').init();

@@ -21,6 +21,9 @@ export const UserManagement = () => {
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const blankAccount={name:'',email:'',password:'',role:'student'};
+  const [form,setForm]=useState(blankAccount),[creating,setCreating]=useState(false),[showCreate,setShowCreate]=useState(false),[message,setMessage]=useState('');
+  async function addAccount(e){e.preventDefault();setCreating(true);setMessage('');try{await apiService.createUser(form);setForm(blankAccount);setShowCreate(false);setMessage('Account created. Share the sign-in details securely with the invited person.');fetchUsers();}catch(err){setMessage(err.message);}finally{setCreating(false);}}
 
   const fetchUsers = async () => {
     setLoading(true);
@@ -89,6 +92,17 @@ export const UserManagement = () => {
         </div>
       </div>
 
+      {!settings?.previewOnly&&<section className="glass-card" style={{padding:'20px'}}>
+        <button className="btn btn-primary" type="button" onClick={()=>{setShowCreate(!showCreate);setForm(blankAccount);setMessage('');}}>{showCreate?'Cancel':'Create guest or staff account'}</button>
+        {showCreate&&<form onSubmit={addAccount} style={{display:'grid',gap:12,maxWidth:520,marginTop:16}}>
+          <label>Full name<input className="input-field" value={form.name} required maxLength={120} onChange={e=>setForm({...form,name:e.target.value})}/></label>
+          <label>Email<input className="input-field" type="email" value={form.email} required maxLength={254} onChange={e=>setForm({...form,email:e.target.value})}/></label>
+          <label>Initial password<input className="input-field" type="password" autoComplete="new-password" value={form.password} required minLength={14} maxLength={72} onChange={e=>setForm({...form,password:e.target.value})}/></label>
+          <label>Role<select className="input-field" value={form.role} onChange={e=>setForm({...form,role:e.target.value})}><option value="student">{roleLabel.student}</option><option value="mess_staff">Operations staff</option><option value="gym_staff">Fitness staff</option></select></label>
+          <p>For invited guests or staff only. Use a unique strong password and share it privately; never put passwords in public portfolio content.</p>
+          <button className="btn btn-primary" disabled={creating} type="submit">{creating?'Creating…':'Create account'}</button>
+        </form>}{message&&<p role="status">{message}</p>}
+      </section>}
       {/* Users Table */}
       <div className="glass-card" style={{ padding: '20px' }}>
         {loading ? (

@@ -17,7 +17,7 @@ const connectDB = async () => {
     console.log(`[MongoDB] Connected successfully to ${conn.connection.host}/${conn.connection.name}`);
     return true;
   } catch (error) {
-    console.warn(`[MongoDB] Connection Warning: ${error.message}. Database connection failed.`);
+    console.warn('[MongoDB] Connection failed:',process.env.NODE_ENV==='production'?'Database unavailable. Check settings securely.':error.message);
     return false;
   }
 };

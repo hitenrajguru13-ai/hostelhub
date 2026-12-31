@@ -13,7 +13,9 @@ const router = express.Router();
 const { login, register, syncAuthUser, getProfile } = require('../controllers/authController');
 const { verifyToken } = require('../middleware/auth');
 
-router.post('/login', login);
+const {makeLoginGuard}=require('../utils/productionLaunch');
+const loginGuard=makeLoginGuard();
+router.post('/login', loginGuard, login);
 router.post('/register', register);
 router.post('/sync', syncAuthUser);
 router.get('/me', verifyToken, getProfile);

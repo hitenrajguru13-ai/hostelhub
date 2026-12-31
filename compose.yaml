@@ -1,0 +1,34 @@
+services:
+  mongodb:
+    image: mongo:7
+    volumes:
+      - demo_db:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  hostelhub:
+    build: .
+    depends_on:
+      mongodb: {condition: service_healthy}
+    environment:
+      NODE_ENV: development
+      HOSTEL_BIND_HOST: 0.0.0.0
+      HOSTEL_LOCAL_COMPOSE_DEMO: "true"
+      MONGO_URI: mongodb://mongodb:27017/hostelhub_demo
+      ENABLE_DEMO_SEED: "true"
+      HOSTEL_REGION: ${HOSTEL_REGION:-CA}
+      HOSTEL_TYPE: ${HOSTEL_TYPE:-hostel}
+      HOSTEL_LATITUDE: ${HOSTEL_LATITUDE:-}
+      HOSTEL_LONGITUDE: ${HOSTEL_LONGITUDE:-}
+      OPEN_METEO_API_KEY: ${OPEN_METEO_API_KEY:-}
+      CONCIERGE_AI_ENABLED: ${CONCIERGE_AI_ENABLED:-false}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_CONCIERGE_MODEL: ${OPENAI_CONCIERGE_MODEL:-}
+      HOSTEL_FEATURE_FOOD_QUALITY: ${HOSTEL_FEATURE_FOOD_QUALITY:-true}
+      HOSTEL_FEATURE_FACILITIES: ${HOSTEL_FEATURE_FACILITIES:-true}
+      FRONTEND_ORIGIN: http://localhost:5001
+    ports: ["127.0.0.1:5001:5001"]
+volumes:
+  demo_db:

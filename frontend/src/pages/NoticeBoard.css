@@ -1,0 +1,47 @@
+.notice-board{display:grid;gap:20px;min-width:0}
+.notice-hero{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,4vw,35px);background:#eaf3ed;border:1px solid #c9e0d1;border-radius:19px;overflow:hidden;color:#153d34}
+.notice-hero-copy{display:grid;gap:9px;max-width:620px;min-width:0}
+.notice-hero-copy>p:first-child{display:flex;align-items:center;gap:7px;font-weight:750;font-size:.73rem;letter-spacing:.06em;color:#286348}
+.notice-hero h2{font-size:clamp(1.85rem,4vw,3rem);letter-spacing:-.055em;line-height:1.08}
+.notice-hero-copy>p:last-child{line-height:1.55;color:#365b4d;font-size:.94rem}
+.notice-hero-symbol{width:104px;height:104px;flex:none;background:#fff;display:grid;place-items:center;border:1px solid #cadfd4;border-radius:50%;color:#176650}
+.notice-safety{display:flex;align-items:flex-start;gap:10px;border:1px solid #dce5df;background:#f7f9f7;border-radius:10px;padding:13px 16px;color:#435a4e;line-height:1.5;font-size:.84rem}
+.notice-safety svg{flex:none;color:#357452;margin-top:2px}
+.notice-safety strong{color:#234e39}
+.notice-safety p{margin-top:3px}
+.notice-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.notice-toolbar h3{font-size:1.42rem;letter-spacing:-.03em}
+.notice-toolbar p,.notice-muted,.notice-form p{font-size:.85rem;color:var(--text-muted);line-height:1.5}
+.notice-actions{display:flex;gap:8px;flex-wrap:wrap}
+.notice-form{display:grid;gap:15px;padding:19px}
+.notice-form h4{font-size:1.14rem;margin:0 0 4px}
+.notice-form form{display:grid;gap:13px}
+.notice-form label{display:grid;gap:6px;font-size:.88rem;font-weight:650}
+.notice-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.notice-form .input-field{min-height:44px}
+.notice-form textarea{resize:vertical;min-height:106px}
+.notice-filters{display:flex;gap:8px;flex-wrap:wrap}
+.notice-chip{padding:8px 13px;border:1px solid #dce5e1;background:#fff;color:#445d50;border-radius:999px;min-height:42px;font-size:.84rem;font-weight:650;cursor:pointer}
+.notice-chip.selected{background:#dff1e6;border-color:#94c7aa;color:#19583b}
+.notice-list{display:grid;gap:13px}
+.notice-card{display:grid;grid-template-columns:46px minmax(0,1fr);padding:18px;gap:13px;border-left:4px solid #9acbb0;min-width:0}
+.notice-card.important{border-left-color:#ddba74}
+.notice-card-icon{width:46px;height:46px;display:grid;place-items:center;background:#e8f3ec;color:#176650;border-radius:11px}
+.notice-card.important .notice-card-icon{background:#fbf0dc;color:#875c1a}
+.notice-card-copy{display:grid;gap:9px;min-width:0}
+.notice-card h4{font-size:1.12rem;line-height:1.3;overflow-wrap:anywhere}
+.notice-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.notice-level{display:inline-flex;background:#e6f2e9;color:#246a48;border-radius:7px;font-size:.73rem;padding:4px 8px;font-weight:700}
+.notice-level.important{background:#f9edcf;color:#75541c}
+.notice-message{white-space:pre-wrap;overflow-wrap:anywhere;color:#394f45;font-size:.94rem;line-height:1.6}
+.notice-dates{display:flex;gap:8px 15px;flex-wrap:wrap;color:#5b7066;font-size:.78rem}
+.notice-dates span{display:flex;gap:5px;align-items:center}
+.notice-card .notice-actions{margin-top:3px}
+.notice-error,.notice-success{padding:12px 14px;border-radius:9px;font-size:.88rem;overflow-wrap:anywhere}
+.notice-error{color:#9f3028;background:#fbe9e6;border:1px solid #efc7c0}
+.notice-success{color:#19563e;background:#e0f1e9;border:1px solid #c6e4d2}
+.notice-empty{padding:30px;display:grid;gap:8px;justify-items:center;text-align:center;color:var(--text-muted)}
+.notice-empty svg{color:#176650}
+.notice-empty h4{color:var(--text-main)}
+.notice-empty p{font-size:.88rem;line-height:1.5}
+@media(max-width:600px){.notice-board{gap:16px}.notice-hero-symbol{width:66px;height:66px}.notice-hero-symbol svg{width:35px;height:35px}.notice-hero{padding:19px;gap:12px;align-items:start}.notice-hero h2{font-size:1.85rem}.notice-hero-copy>p:last-child{font-size:.86rem}.notice-card{grid-template-columns:36px minmax(0,1fr);padding:14px;gap:10px}.notice-card-icon{width:36px;height:36px}.notice-card-icon svg{width:20px;height:20px}.notice-toolbar .notice-actions{width:100%}.notice-toolbar .notice-actions .btn{flex:1 0 auto}.notice-form{padding:15px}.notice-fields{grid-template-columns:1fr}.notice-card .notice-actions .btn{min-height:44px}}

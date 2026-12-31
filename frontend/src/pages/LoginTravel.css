@@ -1,0 +1,26 @@
+
+.login-brand-panel{background:#eaf4ee;gap:24px;padding:clamp(24px,4vw,60px)}
+.login-brand-panel h1{font-size:clamp(2.1rem,4.2vw,4.15rem);letter-spacing:-.06em;line-height:.99;margin:12px 0}
+.login-travel-photos{display:grid;grid-template-columns:1.75fr 1fr;grid-template-rows:1fr 1fr;gap:7px;width:100%;max-width:450px;margin-top:20px}
+.login-travel-scene{aspect-ratio:1;background-color:#c6dcd2;background-image:url('/images/hospitality-scenes.webp');background-repeat:no-repeat;background-size:300% 200%;border-radius:13px;overflow:hidden}
+.login-travel-neighborhood{grid-row:1/span 2;background-position:0% 0%}
+.login-travel-pool{background-position:50% 0%}
+.login-travel-lounge{background-position:50% 100%}
+.login-travel-caption{font-size:.68rem!important;margin-top:5px}
+.login-brand-panel ul{margin:14px 0;gap:7px}
+.login-main{padding:clamp(20px,4vw,50px)}
+.login-form{border:1px solid #dce5e1;border-radius:20px;padding:clamp(18px,4vw,30px);width:min(100%,440px);box-shadow:0 10px 36px #183b2a09}
+@media(max-width:760px){.login-brand-panel{padding:18px;gap:12px}.login-brand-panel h1{font-size:2rem;margin:5px 0}.login-travel-photos{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr;gap:6px;max-width:300px;margin-top:12px}.login-travel-neighborhood{grid-row:auto}.login-brand-panel ul{display:none}.login-brand-panel>div>p{font-size:.85rem}.login-main{min-height:0;padding:18px}.login-form{padding:16px;border:0;box-shadow:none}}
+
+.login-brand-panel .hostel-logo{background:transparent}
+
+/* Entrance follows the real render; no artificial splash delay. */
+@media(prefers-reduced-motion:no-preference){
+ .login-main .login-form{animation:hhLoginArrival 240ms cubic-bezier(.2,.75,.25,1) both}
+ @keyframes hhLoginArrival{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}
+.login-brand-panel h1{max-width:530px;line-height:1.045}
+@media(max-width:760px){.login-brand-panel h1{max-width:350px;font-size:2.13rem;line-height:1.09}}
+
+.login-preview-choices{padding:14px;background:#edf4ef;border:1px solid #cee1d3;border-radius:12px;display:grid;gap:8px;margin:12px 0;color:#214c40}
+.login-preview-choices>strong{font-size:.72rem;letter-spacing:.1em}.login-preview-choices>p{font-size:.82rem;line-height:1.4}.login-preview-choices .btn{width:100%;min-height:44px}

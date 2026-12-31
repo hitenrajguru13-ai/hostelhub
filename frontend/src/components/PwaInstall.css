@@ -1,0 +1,35 @@
+.hh-logo-image{display:block;flex:0 0 auto;object-fit:contain;max-width:100%;height:auto}
+.hh-brand-mark .hh-logo-image,.hostel-logo .hh-logo-image{width:100%;height:100%}
+.hh-startup .hh-logo-image{width:100%;height:100%}
+.hh-startup h1{font-size:clamp(1.8rem,6vw,2.4rem);letter-spacing:-.05em;line-height:1.2}
+.hh-startup .hh-offline-privacy{font-size:.78rem;max-width:420px}
+.hh-install-control{position:relative;color:#244b3e;min-width:0}
+.hh-install-control summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:1px solid #dce4db;border-radius:11px;padding:10px 12px;min-height:42px;min-width:42px;font-weight:680;font-size:.8rem;cursor:pointer}
+.hh-install-control summary::-webkit-details-marker{display:none}
+.hh-install-control summary:hover,.hh-install-control[open]>summary{background:#edf4ee}
+.hh-install-control summary svg{flex:none}
+.hh-install-panel{display:grid;gap:9px;background:#f8fbf8;border:1px solid #d9e5da;border-radius:13px;padding:15px;color:#244b3e;font-size:.8rem;line-height:1.55;margin-top:8px}
+.hh-install-panel h3{display:flex;gap:8px;align-items:center;font-size:1rem;letter-spacing:-.02em}
+.hh-install-panel p{color:#456356}
+.hh-install-panel .hh-install-caveat{font-size:.75rem;color:#536b5e}
+.hh-install-panel ul{padding-left:18px;margin:0;display:grid;gap:6px}
+.hh-install-notice{border-radius:8px;padding:8px;background:#e1f1e6}
+.hh-install-now{width:100%}
+.hh-install-header{flex:0 0 auto}
+.hh-install-header .hh-install-panel{position:absolute;right:0;top:calc(100% + 9px);width:min(350px,calc(100vw - 24px));z-index:50;margin-top:0;box-shadow:0 15px 35px #163e3526;background:#fff}
+@media(max-width:760px){
+  .hh-install-header summary{padding:9px;min-width:39px;min-height:39px}
+  .hh-install-header summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .hh-install-header .hh-install-panel{position:fixed;right:12px;left:12px;top:68px;width:auto;max-height:calc(100dvh - 90px);overflow:auto}
+}
+
+/* A brief, non-blocking entry for newly selected views. The keyed wrapper
+ * is stable while settings and other data refresh, so it only runs on navigation. */
+.hh-view-enter{min-width:0;animation:hhViewArrival 190ms cubic-bezier(.2,.72,.25,1) backwards}
+@keyframes hhViewArrival{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hh-view-enter{animation:none;transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .hh-install-control summary,.hh-signout,.hh-nav-item,.hh-dock-current>span:first-child,.hh-quick-row button,.hh-staff-action,.hh-hero-button,.hh-inline{transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease,transform 130ms ease}
+ .hh-nav-item:active,.hh-dock-item:active,.hh-quick-row button:active,.hh-hero-button:active,.hh-staff-action:active{transform:scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){.hh-install-control summary,.hh-signout,.hh-nav-item,.hh-dock-item,.hh-quick-row button,.hh-staff-action,.hh-hero-button,.hh-inline,.hh-image-card{transition:none;transform:none}}

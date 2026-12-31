@@ -1,0 +1,56 @@
+.arrival-admin{padding:clamp(16px,3vw,26px);display:grid;gap:18px}
+.arrival-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.arrival-heading p{display:flex;align-items:center;gap:6px;color:#286a50;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;font-weight:750}
+.arrival-heading h3{margin:5px 0;font-size:clamp(1.14rem,2vw,1.42rem);color:#173a31}
+.arrival-heading span{color:var(--text-muted);font-size:.89rem}
+.arrival-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr);gap:20px}
+.arrival-editor{display:grid;gap:13px;align-content:start;min-width:0}
+.arrival-caution{display:flex;gap:9px;background:#fff8ec;border:1px solid #ead9bd;color:#76542a;padding:12px;border-radius:10px;font-size:.83rem}
+.arrival-caution svg,.arrival-launch-check svg{flex:none;margin-top:2px}
+.arrival-caution p{margin-top:4px}
+.arrival-form{display:grid;gap:8px}
+.arrival-form>label:first-child{font-weight:700;font-size:.9rem;color:#173a31}
+.arrival-form p,.arrival-note{font-size:.79rem;color:var(--text-muted);line-height:1.55}
+.arrival-confirm{display:flex;align-items:flex-start;gap:7px;font-size:.81rem;color:var(--text-muted);line-height:1.5}
+.arrival-confirm input{margin-top:4px;accent-color:#286147;flex:none}
+.arrival-actions{display:flex;gap:8px;flex-wrap:wrap}
+.arrival-error,.arrival-notice{padding:10px 12px;border:1px solid #ead4ae;background:#fff2db;color:#94522c;border-radius:8px;font-size:.83rem}
+.arrival-notice{background:#e5f3e9;color:#286147;border-color:#c6ded3}
+.arrival-test{display:flex;align-items:center;gap:6px;color:#1f6a50;font-weight:700;font-size:.85rem;justify-self:start}
+.arrival-launch-check{display:flex;align-items:flex-start;gap:10px;border:1px solid #dce6df;background:#f6faf7;border-radius:10px;padding:12px;font-size:.81rem;color:#31564c}
+.arrival-launch-check ul{padding:5px 0 0 16px;display:grid;gap:4px}
+.arrival-preview{background:#eef3ef;border:1px solid #d7e4dc;border-radius:12px;min-width:0;padding:12px;display:grid;gap:10px;align-content:start}
+.arrival-preview-label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.7rem;color:#526a5d;font-weight:700}
+.arrival-preview-label span:last-child{background:#fff;border:1px solid #dce6df;padding:4px 8px;border-radius:20px}
+.arrival-card-sheet{display:grid;gap:11px;justify-items:center;text-align:center;background:white;color:#173a31;padding:20px 16px;border:1px solid #bad1c2;border-radius:14px;max-width:430px;width:100%;margin:0 auto;overflow:hidden}
+.arrival-brand{display:flex;gap:9px;align-items:center;justify-self:start;text-align:left}
+.arrival-brand-icon{background:#225941;border-radius:9px;width:38px;height:38px;color:white;display:grid;place-items:center}
+.arrival-brand strong,.arrival-brand small{display:block}.arrival-brand strong{font-size:.95rem;line-height:1.2}.arrival-brand small{font-size:.72rem;color:#526a5d}
+.arrival-card-sheet header{margin-top:2px;min-width:0}
+.arrival-card-sheet header>p:first-child{font-size:.71rem;font-weight:750;letter-spacing:.13em;color:#28735a}
+.arrival-card-sheet header h2{font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.12;margin:6px 0;overflow-wrap:anywhere}
+.arrival-property-area{color:#526a5d;font-size:.83rem}
+.arrival-card-qr{background:white;border:1px solid #dce6df;border-radius:10px;padding:5px;max-width:100%;width:max-content}
+.arrival-card-qr svg{display:block;height:auto;max-width:100%;width:208px}
+.arrival-qr-placeholder{width:208px;max-width:100%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:#f2f6f3;color:#647c6f;border-radius:5px;text-align:center;font-size:.8rem;padding:10px}
+.arrival-qr-placeholder svg{width:52px;max-width:60%}
+.arrival-qr-placeholder small{font-size:.66rem}
+.arrival-card-instructions{display:grid;gap:4px;font-size:.83rem;color:#526a5d;line-height:1.5}
+.arrival-card-instructions strong{font-size:.96rem;color:#173a31}
+.arrival-card-address{display:grid;gap:4px;max-width:100%;font-size:.72rem;color:#526a5d}
+.arrival-card-address strong{font-size:.83rem;color:#173a31;overflow-wrap:anywhere}
+.arrival-demo-label{font-size:.74rem;color:#8a5924;background:#fff3da;border:1px solid #ead9bd;padding:7px;border-radius:6px;font-weight:750}
+.arrival-card-sheet footer{border-top:1px solid #dce6df;padding-top:9px;color:#526a5d;font-size:.69rem;display:grid;gap:5px;width:100%}
+.arrival-card-sheet footer span:first-child{display:flex;align-items:center;justify-content:center;gap:4px}
+.arrival-print-portal{display:none}
+@media(max-width:760px){.arrival-layout{grid-template-columns:1fr}.arrival-preview{max-width:480px;width:100%;margin:0 auto}.arrival-heading>.btn{width:100%}}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body:has(.arrival-print-portal)>*:not(.arrival-print-portal){display:none!important}
+ body:has(.arrival-print-portal){margin:0!important;background:#fff!important;min-height:0!important}
+ .arrival-print-portal{display:block!important;width:100%;padding:8mm 0!important;background:#fff!important}
+ .arrival-print-sheet{margin:0 auto!important;width:120mm!important;max-width:100%!important;border:1px solid #78988a!important;border-radius:8px!important;box-shadow:none!important;padding:8mm!important;gap:4mm!important;color:#173a31!important;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .arrival-print-sheet .arrival-card-qr svg{width:55mm!important;height:55mm!important;max-width:none!important;display:block!important}
+ .arrival-print-sheet .arrival-brand-icon{background:#225941!important}
+}
+.arrival-brand-icon .hh-logo-image{display:block;width:38px;height:38px;border-radius:9px}

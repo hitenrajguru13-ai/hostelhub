@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="110" viewBox="0 0 480 110">
+  <title>HostelHub wordmark</title>
+  <g transform="translate(4,5) scale(.1953125)">
+    <rect width="512" height="512" rx="112" fill="#143E35"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M141 247 256 139 371 247"/>
+      <path d="M184 264V371M328 264V371M184 316H328"/>
+    </g>
+    <circle cx="373" cy="139" r="17" fill="#E7B86B"/>
+  </g>
+  <text x="124" y="76" font-family="Inter, system-ui, sans-serif" font-size="60" font-weight="760" letter-spacing="-2.8" fill="#143E35">HostelHub</text>
+</svg>

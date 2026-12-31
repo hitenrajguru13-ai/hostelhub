@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>HostelHub</title>
+  <rect width="512" height="512" rx="112" fill="#143E35"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M141 247 256 139 371 247"/>
+    <path d="M184 264V371M328 264V371M184 316H328"/>
+  </g>
+  <circle cx="373" cy="139" r="17" fill="#E7B86B"/>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "hostelhub",
+  "private": true,
+  "version": "3.5.0",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "test": "node --test backend/tests/*.test.js frontend/tests/*.test.mjs",
+    "test:ui": "node scripts/ui-fixture-smoke.mjs",
+    "test:pwa": "node scripts/pwa-smoke.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test:preview": "node scripts/preview-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "mongodb-memory-server": "^10.4.0"
+  }
+}

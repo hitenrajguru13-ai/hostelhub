@@ -1,0 +1,12 @@
+const router=require('express').Router();
+const {verifyToken,authorizeRoles}=require('../middleware/auth');
+const controller=require('../controllers/facilitiesController');
+const admin=authorizeRoles('admin');
+router.get('/',verifyToken,controller.list);
+router.post('/',verifyToken,admin,controller.createFacility);
+router.put('/:id',verifyToken,admin,controller.editFacility);
+router.patch('/:id/archive',verifyToken,admin,controller.archiveFacility);
+router.post('/activities',verifyToken,admin,controller.createSession);
+router.put('/activities/:id',verifyToken,admin,controller.editSession);
+router.patch('/activities/:id/archive',verifyToken,admin,controller.archiveSession);
+module.exports=router;

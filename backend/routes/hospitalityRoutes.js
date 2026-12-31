@@ -1,0 +1,18 @@
+const express=require('express');
+const {verifyToken,authorizeRoles}=require('../middleware/auth');
+const controller=require('../controllers/hospitalityController');
+const arrivalCard=require('../controllers/arrivalCardController');
+const router=express.Router();
+router.use(verifyToken);
+const admin=authorizeRoles('admin');
+router.get('/rooms',admin,controller.listRooms);
+router.post('/rooms',admin,controller.createRoom);
+router.post('/rooms/:id/check-in',admin,controller.checkIn);
+router.patch('/rooms/:id/state',admin,controller.changeState);
+const privateRequest=(req,res,next)=>{res.set('Cache-Control','private, no-store');next();};
+router.get('/arrival-card',privateRequest,admin,arrivalCard.get);
+router.put('/arrival-card',privateRequest,admin,arrivalCard.save);
+router.get('/requests',privateRequest,controller.listRequests);
+router.post('/requests',privateRequest,controller.createRequest);
+router.patch('/requests/:id/status',privateRequest,admin,controller.updateRequest);
+module.exports=router;

@@ -1,0 +1,65 @@
+.desk-page{display:grid;gap:20px;min-width:0}
+.desk-heading,.desk-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.desk-toolbar{align-items:center}
+.desk-toolbar h3 span{font-size:.85rem;color:var(--text-muted);margin-left:5px}
+.desk-note{background:#f0f6f2;border:1px solid #c6ded3;color:#275747;padding:16px;border-radius:10px;display:flex;align-items:flex-start;gap:12px}
+.desk-note svg{flex:none;margin-top:3px}
+.desk-note p{font-size:.89rem;margin-top:4px;color:#41615a}
+.desk-error,.desk-success{padding:12px 15px;border-radius:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.desk-error{border:1px solid #efc7c0;color:#a02e2b;background:#fbe9e6}
+.desk-success{border:1px solid #c6e4d2;color:#19563e;background:#e0f1e9}
+.desk-panel{padding:20px;display:grid;gap:16px}
+.desk-panel header p,.desk-panel>p{font-size:.88rem;color:var(--text-muted);margin-top:4px}
+.desk-form,.desk-form label{display:grid;gap:8px}
+.desk-form{gap:16px}
+.desk-form label{font-size:.87rem;font-weight:600;min-width:0}
+.desk-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}
+.desk-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.desk-actions .input-field{width:auto;min-width:120px;flex:1}
+.desk-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.desk-metric{padding:14px;text-align:left;display:grid;grid-template-columns:10px 1fr;align-items:center;gap:8px;color:var(--text-main);font-size:.84rem;line-height:1.2}
+.desk-metric strong{grid-column:1/-1;font-size:1.75rem;margin-top:4px}
+.desk-metric.desk-selected{border-color:var(--primary);background:#f0f6f2;box-shadow:0 0 0 1px var(--primary)}
+.desk-dot{width:8px;height:8px;border-radius:100%;display:inline-block;background:#687975;flex:none}
+.desk-dot.ready{background:#176650}.desk-dot.occupied{background:#245f8b}.desk-dot.dirty{background:#976415}.desk-dot.maintenance{background:#a93232}
+.desk-inventory{display:grid;gap:14px}
+.desk-search{background:#fff;border:1px solid var(--border-color);border-radius:7px;display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--text-muted);min-height:42px;flex:1;min-width:140px}
+.desk-search input{border:0;background:none;outline:none;width:100%;min-width:0;padding:10px 0;font-size:.9rem}
+.desk-search:focus-within{outline:2px solid var(--primary)}
+.desk-room-grid,.desk-requests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
+.desk-room,.desk-request{padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.desk-room-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.desk-room-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #c6ded3;color:var(--primary);background:#f0f6f2;border-radius:8px}
+.desk-badge{display:inline-flex;gap:7px;align-items:center;padding:4px 9px;border-radius:6px;border:1px solid var(--border-color);font-size:.75rem;font-weight:650;white-space:nowrap}
+.desk-badge.ready{background:#e0f1e9;color:#19563e;border-color:#c6e4d2}.desk-badge.occupied{background:#e9f1f7;color:#255c83;border-color:#c9dfed}.desk-badge.dirty{background:#fff3d5;color:#815409;border-color:#f0ddb1}.desk-badge.maintenance{background:#fbe9e6;color:#a02e2b;border-color:#f0c9c3}
+.desk-room h3,.desk-request h3{font-size:1.15rem;overflow-wrap:anywhere}
+.desk-room p,.desk-request p{color:var(--text-muted);font-size:.9rem;overflow-wrap:anywhere}
+.desk-capacity{display:flex;align-items:center;gap:6px}
+.desk-stay{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:8px;font-size:.84rem;padding:12px;background:#f4f6f5;border-radius:7px}
+.desk-stay dt{color:var(--text-muted)}.desk-stay dd{font-weight:650;overflow-wrap:anywhere}
+.desk-room .desk-actions,.desk-request .desk-actions{margin-top:auto}
+.desk-room-description{flex:1}
+.desk-history{border-top:1px solid var(--border-color);padding-top:10px}
+.desk-history summary{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--text-muted);cursor:pointer}
+.desk-history ul{margin-top:10px;list-style:none;display:grid;gap:5px}
+.desk-history li{font-size:.76rem;display:flex;justify-content:space-between;gap:8px;color:var(--text-muted)}
+.desk-empty{display:grid;gap:10px;place-items:center;text-align:center;padding:42px 20px;color:var(--text-muted)}
+.desk-category{color:var(--primary);font-size:.8rem;font-weight:650}
+.desk-request-description{white-space:pre-wrap}
+@media(max-width:650px){.desk-heading>.btn{width:100%}.desk-toolbar .desk-actions{width:100%}.desk-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.desk-status-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:9px}
+.desk-status-summary .desk-metric{min-height:76px;padding:11px;text-align:left}
+.desk-refresh-note{font-size:.75rem;color:var(--text-muted);margin-top:4px}
+.desk-reference{font-family:ui-monospace,monospace;font-size:.75rem}
+.desk-request-progress{border-top:1px solid var(--border-color);padding-top:12px;display:grid;gap:9px}
+.desk-progress-heading{display:flex;align-items:center;gap:6px;color:var(--text-main);font-size:.86rem;flex-wrap:wrap}
+.desk-progress-heading svg{color:var(--primary)}
+.desk-progress-heading .desk-badge{margin-left:auto}
+.desk-request-progress ol{list-style:none;display:grid;gap:9px;max-height:220px;overflow-y:auto;padding:2px 0 2px 3px}
+.desk-request-progress li{display:flex;gap:10px;align-items:flex-start;position:relative;min-height:29px}
+.desk-request-progress li:not(:last-child):after{content:"";position:absolute;top:13px;bottom:-14px;left:5px;width:1px;background:#d9e3de}
+.desk-timeline-marker{display:block;height:11px;width:11px;background:#687975;border-radius:50%;margin-top:3px;flex:none;position:relative;z-index:1}
+.desk-timeline-marker.ready{background:#176650}.desk-timeline-marker.dirty{background:#976415}.desk-timeline-marker.occupied{background:#245f8b}.desk-timeline-marker.maintenance{background:#687975}
+.desk-request-progress li div{display:grid;gap:2px;font-size:.82rem}
+.desk-request-progress li div span,.desk-request-progress p{color:var(--text-muted);font-size:.74rem}
+@media(max-width:600px){.desk-status-summary{grid-template-columns:repeat(2,1fr)}}
